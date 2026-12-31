@@ -215,7 +215,8 @@
                 const before = slide.querySelector('.button-container .favorite-button');
                 const play = slide.querySelector('.button-container .play-button');
                 if (!before && !play) continue;
-                const button = watchButton(slide.dataset.itemId, '', 'detail-button', icon('bookmark'));
+                // KefinTweaks' name, which themes style. The bar's own classes each draw an icon of their own.
+                const button = watchButton(slide.dataset.itemId, '', 'watchlist-button', icon('bookmark'));
                 if (before) before.before(button);
                 else play.after(button);
             }
@@ -2468,7 +2469,10 @@
     }
 
     const CSS = `
-.kl-watch[data-active="true"]{color:#22c55e!important}
+.kl-watch.kl-watch[data-active="true"]{color:#22c55e!important}
+.kl-watch[data-active="true"] .material-icons{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 48}
+#slides-container .watchlist-button{width:50px;height:50px;padding:0;border:0;border-radius:50%;color:#000;cursor:pointer}
+#slides-container .watchlist-button .material-icons{font-size:22px;vertical-align:middle}
 .card:has(button[data-played="true"]) .kl-watch,
 .mainDetailButtons:has(.playstatebutton-played) .kl-watch,
 .mainDetailButtons:not(:has(.btnPlay:not(.hide))) .kl-watch{display:none!important}
