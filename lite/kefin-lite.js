@@ -17,6 +17,9 @@
         ...window.KefinLiteConfig
     };
 
+    // Jellyfin Enhanced's settings page looks for this to tell whether anything shows the watchlist.
+    if (FEATURES.watchlist) window.KefinTweaksConfig ??= { lite: true, scripts: {} };
+
     const TYPES = [
         ['Movie', 'Movies', 'Movie'], ['Series', 'Shows', 'Show'], ['Season', 'Seasons', 'Season'], ['Episode', 'Episodes', 'Episode'],
         ['BoxSet', 'Collections', 'Box Set'], ['Playlist', 'Playlists', 'Playlist'], ['Video', 'Home Videos', 'Home Video']
