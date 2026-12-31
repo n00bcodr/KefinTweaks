@@ -2517,7 +2517,7 @@
 
     // From KefinTweaks' watchlist.css.
     const TAB_CSS = `
-.sections.watchlist{padding-bottom:20px}
+.sections.watchlist{padding-top:20px;padding-bottom:20px}
 .sections.watchlist .watchlist-tabs{display:flex;gap:8px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.1);justify-content:center}
 .sections.watchlist .watchlist-tabs button{background:transparent;border:none;color:rgba(255,255,255,0.7);padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;border-bottom:2px solid transparent;transition:all 0.2s ease;position:relative;border-radius:10px 10px 0 0;font-family:inherit}
 .sections.watchlist .watchlist-tabs button:hover{color:rgba(200,200,200,0.9);color:rgba(200,200,200,0.9);background:rgba(255,255,255,0.05)}
