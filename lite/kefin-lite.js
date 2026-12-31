@@ -2277,7 +2277,7 @@
             const library = ancestors.find(each => each.Type === 'CollectionFolder');
             if (library) query = `?topParentId=${library.Id}&serverId=${ApiClient.serverId()}`;
         } catch (error) { debug('no library for', item.Id, error); }
-        location.hash = `#/tv${query}`;
+        location.hash = `#/${item.Type === 'Movie' ? 'movies' : 'tv'}${query}`;
     }
 
     async function openSeasons(anchor, seriesId, currentId) {
@@ -2311,7 +2311,7 @@
         const id = detailsId();
         const item = id ? await JE.helpers.getItemCached(id) : null;
         if (detailsId() !== id) return;
-        if (!item || !['Series', 'Season', 'Episode'].includes(item.Type)) { crumbs?.remove(); return; }
+        if (!item || !['Movie', 'Series', 'Season', 'Episode'].includes(item.Type)) { crumbs?.remove(); return; }
 
         const seriesId = item.Type === 'Series' ? item.Id : item.SeriesId;
         const link = (text, target) => el('a', { href: detailsHref(target), text });
@@ -2323,8 +2323,10 @@
             });
             return button;
         };
-        const parts = [press('Shows', () => openLibrary(item))];
-        if (item.Type === 'Series') {
+        const parts = [press(item.Type === 'Movie' ? 'Movies' : 'Shows', () => openLibrary(item))];
+        if (item.Type === 'Movie') {
+            parts.push(el('span', { text: item.Name }));
+        } else if (item.Type === 'Series') {
             parts.push(el('span', { text: item.Name }), press('All Seasons', button => openSeasons(button, seriesId)));
         } else {
             const seasonId = item.Type === 'Season' ? item.Id : item.SeasonId;
@@ -2337,8 +2339,10 @@
         }
         const mount = crumbMount();
         if (!mount) return;
-        crumbs ??= el('nav', { class: 'kl-crumbs', 'aria-label': 'Breadcrumbs' });
-        crumbs.replaceChildren(...parts.flatMap((part, index) => (index ? [el('i', { text: '/' }), part] : [part])));
+        // KefinTweaks' names, because themes such as Jellyfish style the row, and the bar around it, by them.
+        crumbs ??= el('div', { id: 'kefinTweaks-breadcrumbs-wrapper', class: 'kefinTweaks-breadcrumbs-wrapper' },
+            el('nav', { class: 'kefinTweaks-breadcrumbs kl-crumbs', 'aria-label': 'Breadcrumbs' }));
+        crumbs.firstElementChild.replaceChildren(...parts.flatMap((part, index) => (index ? [el('i', { text: '/' }), part] : [part])));
         if (crumbs.parentElement !== mount) mount.append(crumbs);
     }
 
@@ -2494,14 +2498,19 @@
 .kl-message{padding:10px;border-radius:4px;font-size:13px;white-space:pre-line;max-height:200px;overflow-y:auto;background:rgba(255,255,255,.05)}
 .kl-message[data-state="good"]{background:rgba(76,175,80,.2);color:#4caf50}
 .kl-message[data-state="bad"]{background:rgba(255,0,0,.2);color:#ff6b6b}
-.kl-crumbs{display:none}
-@media (min-width:768px){.kl-crumbs{display:flex;align-items:center;gap:.5em;padding:0 .75em;white-space:nowrap;overflow:hidden}}
-.MuiToolbar-root:has(>.kl-crumbs){flex-wrap:wrap!important}
-.MuiToolbar-root>.kl-crumbs{flex:0 0 100%;padding-bottom:.5em}
+.kefinTweaks-breadcrumbs-wrapper{display:none}
+@media (min-width:768px){
+.kefinTweaks-breadcrumbs-wrapper{display:block;margin-left:-.5em;min-width:0}
+.kl-crumbs{display:flex;align-items:center;padding:8px 12px;font-size:1.17em;white-space:nowrap;overflow:hidden;color:rgba(255,255,255,.8)}
+/* Pinned under the icons rather than wrapped below them: Jellyfin Enhanced gives its icons the width the rest of the bar leaves. */
+header>.MuiToolbar-root:has(>.kefinTweaks-breadcrumbs-wrapper){position:relative;padding-bottom:30px}
+header>.MuiToolbar-root>.kefinTweaks-breadcrumbs-wrapper{position:absolute;left:0;right:0;bottom:2px;box-sizing:border-box;padding-inline:inherit}
+.MuiToolbar-root .kl-crumbs{padding:0 12px 8px;font-size:1em}
+}
 .kl-crumbs a,.kl-crumbs button,.kl-crumbs span{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;opacity:.8;overflow:hidden;text-overflow:ellipsis}
 .kl-crumbs a,.kl-crumbs button{cursor:pointer}
 .kl-crumbs a:hover,.kl-crumbs button:hover{opacity:1;text-decoration:underline}
-.kl-crumbs i{opacity:.5;font-style:normal}
+.kl-crumbs i{margin:0 8px;font-style:normal}
 .kl-popover{position:fixed;z-index:1500;max-height:300px;overflow-y:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(24,24,24,.95);color:#fff}
 .kl-popover a{display:block;padding:.6em 1.6em;color:inherit;text-decoration:none;white-space:nowrap}
 .kl-popover a:hover,.kl-popover a:focus{background:rgba(255,255,255,.12)}
